@@ -54,16 +54,6 @@
 #let YES = Green(sym.checkmark)
 #let NO = Red(sym.crossmark)
 
-// Task list helper
-#let tasklist(id, cols: 1, body) = {
-  let s = counter(id)
-  s.update(1)
-  set enum(numbering: _ => context {
-    s.step()
-    s.display("1.")
-  })
-  columns(cols, gutter: 1em)[#body]
-}
 
 #align(center, [
   "You cannot step twice into the same river." — _Heraclitus_
@@ -165,7 +155,7 @@ Consider the following four functions
   Notation: $bfunc(n, k)$ is the $k$-th Boolean function of $n$ variables, where $k$ is the decimal truth table value, which, represented in binary as $(f_0 f_1 dots f_(2^n-1))_2$, corresponds to values of $f$: MSB $f_0$ is $f(0,dots,0)$, LSB $f_(2^n-1)$ is $f(1,dots,1)$.
 ]:
 
-#tasklist("prob3", cols: 2)[
+#taskList("prob3", cols: 2)[
   + $f_1 = bfunc(4, 47541)$
 
   + $f_2 = sum m(1, 4, 5, 6, 8, 12, 13)$

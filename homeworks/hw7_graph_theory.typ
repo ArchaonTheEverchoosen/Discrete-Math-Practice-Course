@@ -8,11 +8,11 @@
     #set text(10pt)
     #smallcaps[*Домашняя работа \#7*]
     #h(1fr)
-    #smallcaps[*Дискретная математика*]
+    #link("https://dm-aisd.yonote.ru/share/itmo_dm_aisd")[*Дискретная математика*]
     \
     *Теория графов*
     #h(1fr)
-    *$#emoji.flower.pink$ Весна 2026*
+    *$#emoji.flower.pink$ Весна 2027*
     #place(bottom, dy: 0.4em)[
       #line(length: 100%, stroke: 0.6pt)
     ]
@@ -44,16 +44,6 @@
 #let Blue(x) = text(blue.darken(20%), x)
 #let Orange(x) = text(orange.darken(20%), x)
 
-// Task list helper
-#let tasklist(id, cols: 1, body) = {
-  let s = counter(id)
-  s.update(1)
-  set enum(numbering: _ => context {
-    s.step()
-    s.display("1.")
-  })
-  columns(cols, gutter: 1em)[#body]
-}
 
 // Fancy box
 #let Box(body, align: left, inset: 0.8em) = std.align(align)[
@@ -68,17 +58,6 @@
   ]
 ]
 
-// Fancy block
-#let Block(body, ..args) = {
-  block(
-    body,
-    inset: (x: 1em),
-    stroke: (left: 3pt + gray),
-    outset: (y: 3pt, left: -3pt),
-    ..args,
-  )
-}
-
 // Graph drawing helpers
 #import fletcher: diagram, edge, node, shapes
 #let vertex(pos, lbl, name, ..args) = blob(
@@ -90,11 +69,10 @@
   ..args,
 )
 
-#align(center, [
-  "A graph is worth a thousand words." — _Фрэнк Харари_
-])
+#quote(author: "Фрэнк Харари")[A graph is worth a thousand words.]
 
-== 1. Закладываем базис
+
+== Problem 1. Закладываем базис #h(1fr) #TagCore
 
 #align(center)[
   #grid(
@@ -204,19 +182,21 @@
 
 #v(0.5cm)
 
-== 2. Работа над ошибками
+== Problem 2. Работа над ошибками #h(1fr) #TagCore
 
 Приведенное ниже «доказательство» содержит ошибку. Определите ошибку и объясните, почему заключение неверно, а утверждение не является справедливым.
 
+#Box[
 *Утверждение*:  Каждое дерево с $n$ вершинами имеет путь длины $n - 1$.
 
 *База индукции*: Дерево с одной вершиной, очевидно, имеет путь длины: $0 = 1 - 1$
 
 *Шаг индукции*: Предположим, что каждое дерево с $n$ вершинами имеет путь длины $n - 1$, который заканчивается в некотором листе $u$. Добавим новую вершину $v$ и соединим ее с $u$ ребром. Полученное дерево имеет $n + 1$ вершин и содержит путь длины $n$, что равно $(n+1)-1$.
-    
+]
 #v(0.5cm)
 
-== 3. Отработка
+#pagebreak()
+== Problem 3. Отработка #h(1fr) #TagCore
 
 #block(sticky: true)[*a) Код Прüфера*]
 
@@ -274,7 +254,7 @@
 
 #v(0.5cm)
 
-== 4. Закрепляем результат
+== Problem 4. Закрепляем результат #h(1fr) #TagCore
 
 #block(sticky: true)[*a) Эйлеровость*]
 
@@ -288,14 +268,14 @@
 
 
 #block(sticky: true)[*c) Двудольность*]
-
-Доказать:
-- Если $G$ - двудольный и $d$-регулярный с $d >= 1$, то $G$ имеет совершенное паросочетание.
-- В любом двудольном графе размер наибольшего паросочетания равен размеру наименьшего вершинного покрытия #footnote[
-    Теорема Кőнига
-  ].
-
-== 5. Гомоморфизм 
+#taskList("task4c")[
+  Доказать:
+  - Если $G$ - двудольный и $d$-регулярный с $d >= 1$, то $G$ имеет совершенное паросочетание.
+  - В любом двудольном графе размер наибольшего паросочетания равен размеру наименьшего вершинного покрытия #footnote[
+      Теорема Кőнига
+    ].
+]
+== Problem 5. Гомоморфизм #h(1fr) #TagCore
 
 _Гомоморфизм графа $f: V(G) to V(H)$, сохраняющее смежность: если $(u, v) in E(G)$, то $f(u)f(v) in E(H)$. В отличие от изоморфизма, отображение не обязано быть биективным, а несмежные вершины могут переходить как в несмежные, так и в смежные (главное — не нарушить условие для рёбер)._
 
@@ -312,7 +292,7 @@ _Гомоморфизм графа $f: V(G) to V(H)$, сохраняющее с�
 
 Докажите, что композиция $g∘f:G to F$ также является гомоморфизмом.
 
-== 6. Теорема Холла
+== Problem 6. Теорема Холла #h(1fr) #TagCore
 
 В танцевальной школе 6 лидеров и 6 ведомых. Каждый лидер готов танцевать с определенными ведомыми, как показано в таблице ниже ($times$ обозначает готовность).
 
@@ -334,133 +314,135 @@ _Гомоморфизм графа $f: V(G) to V(H)$, сохраняющее с�
 - Найдите наибольшее паросочетание. Является ли оно совершенным?
 - Теперь предположим, что $L_2$ стал более разборчивым и будет танцевать только с $F_1$. Существует ли еще совершенное паросочетание? Если условие Холла нарушено, укажите нарушающее подмножество $S$ и объясните, почему совершенное паросочетание не существует.
 
-== 7. Грациозная разметка
+== Problem 7. Грациозная разметка #h(1fr) #TagCore
 
 _Грациозной(изящной) разметкой графа $G$ с $m$ ребрами называется инъективная функция $f: V(G) to {0, 1, 2, ..., m}$, такая что индуцированные метки ребер $|f(u) - f(v)|$ для каждого ребра $(u, v) in E(G)$ различны и покрывают множество ${1, 2, ..., m}$. Иными словами, абсолютные разности меток смежных вершин все различны и покрывают целые числа от 1 до $m$. Граф называется грациозным, если он обладает грациозной разметкой._
 
 Покажите, что следующие графы являются грациозными (явно построив для каждого грациозную разметку).
 
-#tasklist("prob13", cols: 3)[
-  #let vertex(pos, name, tint, ..args) = blob(
-    pos,
-    [],
-    tint: tint,
-    shape: shapes.circle,
-    radius: 5pt,
-    name: name,
-    ..args,
-  )
-
-  + #diagram(
-      spacing: 1.5em,
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      vertex((0, 0), <v1>, blue),
-      vertex((1, 0), <v2>, blue),
-      vertex((2, 0), <v3>, blue),
-      vertex((3, 0), <v4>, blue),
-      vertex((4, 0), <v5>, blue),
-      edge(<v1>, <v2>),
-      edge(<v2>, <v3>),
-      edge(<v3>, <v4>),
-      edge(<v4>, <v5>),
+#align(center)[
+  #taskList("prob13", cols: 3)[
+    #let vertex(pos, name, tint, ..args) = blob(
+      pos,
+      [],
+      tint: tint,
+      shape: shapes.circle,
+      radius: 5pt,
+      name: name,
+      ..args,
     )
 
-  + #diagram(
-      spacing: 1.5em,
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      vertex((0, 0), <v1>, blue),
-      vertex((1, 0), <v2>, blue),
-      vertex((2, 0), <v3>, blue),
-      vertex((3, 0), <v4>, blue),
-      vertex((4, 0), <v5>, blue),
-      vertex((2, -1), <v6>, blue),
-      vertex((2, -2), <v7>, blue),
-      edge(<v1>, <v2>),
-      edge(<v2>, <v3>),
-      edge(<v3>, <v4>),
-      edge(<v4>, <v5>),
-      edge(<v3>, <v6>),
-      edge(<v6>, <v7>),
-    )
+    + #diagram(
+        spacing: 1.5em,
+        node-stroke: 1pt,
+        edge-stroke: 1pt,
+        vertex((0, 0), <v1>, blue),
+        vertex((1, 0), <v2>, blue),
+        vertex((2, 0), <v3>, blue),
+        vertex((3, 0), <v4>, blue),
+        vertex((4, 0), <v5>, blue),
+        edge(<v1>, <v2>),
+        edge(<v2>, <v3>),
+        edge(<v3>, <v4>),
+        edge(<v4>, <v5>),
+      )
 
-  #colbreak()
+    + #diagram(
+        spacing: 1.5em,
+        node-stroke: 1pt,
+        edge-stroke: 1pt,
+        vertex((0, 0), <v1>, blue),
+        vertex((1, 0), <v2>, blue),
+        vertex((2, 0), <v3>, blue),
+        vertex((3, 0), <v4>, blue),
+        vertex((4, 0), <v5>, blue),
+        vertex((2, -1), <v6>, blue),
+        vertex((2, -2), <v7>, blue),
+        edge(<v1>, <v2>),
+        edge(<v2>, <v3>),
+        edge(<v3>, <v4>),
+        edge(<v4>, <v5>),
+        edge(<v3>, <v6>),
+        edge(<v6>, <v7>),
+      )
 
-  + #diagram(
-      spacing: 1.5em,
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      vertex((0, 0), <v1>, blue),
-      vertex((1, 0), <v2>, blue),
-      vertex((2, 0), <v3>, blue),
-      vertex((3, 0), <v4>, blue),
-      vertex((1, -1), <v5>, blue),
-      edge(<v1>, <v2>),
-      edge(<v2>, <v3>),
-      edge(<v3>, <v4>),
-      edge(<v2>, <v5>),
-    )
+    #colbreak()
 
-  + #diagram(
-      spacing: 1.5em,
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      vertex((0, 0), <v1>, blue),
-      vertex((1, 0), <v2>, blue),
-      vertex((2, 0), <v3>, blue),
-      vertex((3, 0), <v4>, blue),
-      vertex((1, -1), <v5>, blue),
-      vertex((2, -1), <v6>, blue),
-      edge(<v1>, <v2>),
-      edge(<v2>, <v3>),
-      edge(<v3>, <v4>),
-      edge(<v2>, <v5>),
-      edge(<v3>, <v6>),
-    )
+    + #diagram(
+        spacing: 1.5em,
+        node-stroke: 1pt,
+        edge-stroke: 1pt,
+        vertex((0, 0), <v1>, blue),
+        vertex((1, 0), <v2>, blue),
+        vertex((2, 0), <v3>, blue),
+        vertex((3, 0), <v4>, blue),
+        vertex((1, -1), <v5>, blue),
+        edge(<v1>, <v2>),
+        edge(<v2>, <v3>),
+        edge(<v3>, <v4>),
+        edge(<v2>, <v5>),
+      )
 
-  #colbreak()
+    + #diagram(
+        spacing: 1.5em,
+        node-stroke: 1pt,
+        edge-stroke: 1pt,
+        vertex((0, 0), <v1>, blue),
+        vertex((1, 0), <v2>, blue),
+        vertex((2, 0), <v3>, blue),
+        vertex((3, 0), <v4>, blue),
+        vertex((1, -1), <v5>, blue),
+        vertex((2, -1), <v6>, blue),
+        edge(<v1>, <v2>),
+        edge(<v2>, <v3>),
+        edge(<v3>, <v4>),
+        edge(<v2>, <v5>),
+        edge(<v3>, <v6>),
+      )
 
-  + #diagram(
-      spacing: 1.5em,
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      vertex((0, 0), <v1>, blue),
-      vertex((1, 0), <v2>, blue),
-      vertex((2, 0), <v3>, blue),
-      vertex((0, 1), <v4>, blue),
-      vertex((1, 1), <v5>, blue),
-      vertex((2, 1), <v6>, blue),
-      edge(<v1>, <v4>),
-      edge(<v1>, <v5>),
-      edge(<v1>, <v6>),
-      edge(<v2>, <v4>),
-      edge(<v2>, <v5>),
-      edge(<v2>, <v6>),
-      edge(<v3>, <v4>),
-      edge(<v3>, <v5>),
-      edge(<v3>, <v6>),
-    )
+    #colbreak()
 
-  + #diagram(
-      spacing: 1.5em,
-      node-stroke: 1pt,
-      edge-stroke: 1pt,
-      vertex((0, 0), <v1>, blue),
-      vertex((1, 0), <v2>, blue),
-      vertex((0, 1), <v3>, blue),
-      vertex((1, 1), <v4>, blue),
-      edge(<v1>, <v2>),
-      edge(<v1>, <v3>),
-      edge(<v1>, <v4>),
-      edge(<v2>, <v3>),
-      edge(<v2>, <v4>),
-      edge(<v3>, <v4>),
-    )
+    + #diagram(
+        spacing: 1.5em,
+        node-stroke: 1pt,
+        edge-stroke: 1pt,
+        vertex((0, 0), <v1>, blue),
+        vertex((1, 0), <v2>, blue),
+        vertex((2, 0), <v3>, blue),
+        vertex((0, 1), <v4>, blue),
+        vertex((1, 1), <v5>, blue),
+        vertex((2, 1), <v6>, blue),
+        edge(<v1>, <v4>),
+        edge(<v1>, <v5>),
+        edge(<v1>, <v6>),
+        edge(<v2>, <v4>),
+        edge(<v2>, <v5>),
+        edge(<v2>, <v6>),
+        edge(<v3>, <v4>),
+        edge(<v3>, <v5>),
+        edge(<v3>, <v6>),
+      )
+
+    + #diagram(
+        spacing: 1.5em,
+        node-stroke: 1pt,
+        edge-stroke: 1pt,
+        vertex((0, 0), <v1>, blue),
+        vertex((1, 0), <v2>, blue),
+        vertex((0, 1), <v3>, blue),
+        vertex((1, 1), <v4>, blue),
+        edge(<v1>, <v2>),
+        edge(<v1>, <v3>),
+        edge(<v1>, <v4>),
+        edge(<v2>, <v3>),
+        edge(<v2>, <v4>),
+        edge(<v3>, <v4>),
+      )
+  ]
 ]
 
-== 8. Теория Рамсея
-_(необязательное, +1 доп. балл)_
+#pagebreak()
+== Problem I. Теория Рамсея #h(1fr) #TagBonus
 
 Теория Рамсея — раздел математики, изучающий условия, при которых в произвольно формируемых математических объектах обязан появиться некоторый порядок.
 
