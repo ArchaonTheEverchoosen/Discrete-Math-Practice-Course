@@ -38,9 +38,9 @@
 
 == Problem 1. Базовое понимание множеств. #h(1fr) #TagCore
 
-#tasklist("prob1")[
+#taskList("prob1")[
 + *Мощность.* Сколько элементов в каждом из множеств?
-  #tasklist("prob1a", cols: 2, format: "(a)")[
+  #taskList("prob1a", cols: 2, format: "(a)")[
     + ${{a},{b,c}, d}$
     
     + $ {3, {4,5,6}, {3,4}, 6}$
@@ -57,7 +57,7 @@
   ]
 
 + *Принадлежность и подмножества.* Определить истинность утверждений $(a eq.not b)$:
-  #tasklist("prob1b", cols: 2, format: "(a)")[
+  #taskList("prob1b", cols: 2, format: "(a)")[
     + $a in {{a}, b}$
     
     + $a in {a, {b}}$
@@ -91,10 +91,10 @@
 ]
 #pagebreak()
 == Problem 2. Операции над множествами #h(1fr) #TagCore
-#tasklist("prob2")[
+#taskList("prob2")[
 + *Простейшие примеры.*
   Даны следующие множества: $A = {1, 2, 4}, B = {square} union emptyset, C = 2^emptyset \\ {emptyset}, D = {4, card(2^{∅,C})}.$ Требуется найти:
-  #tasklist("task3", cols: 2, format: "(a)")[
+  #taskList("task3", cols: 2, format: "(a)")[
   + A $triangle$ D
   + C $times$ B
   + B $inter$ A
@@ -104,22 +104,22 @@
   + ${D inter {A}} times (D union {card(D)})$
 ]
 + *Упрощение выражений.* Упростите выражения, поэтапно применяя законы и свойства операций. На каждом шаге подписывайте, какое свойство/закон вы применили:
-  #tasklist("prob2b", cols: 1, format: "(a)")[
+  #taskList("prob2b", cols: 1, format: "(a)")[
   + $(B inter C inter D) union (C inter D) union (A inter C inter D)$
   + $(A union overline(B)) inter (A union overline(B) union C) inter (A union overline(B) union D)$
   ]
 
 + *Анализ утверждений.* Определите, какие из следующих утверждений верны. Обоснуйте ответ:
-  #tasklist("prob2c", cols: 1, format: "(a)")[
+  #taskList("prob2c", cols: 1, format: "(a)")[
   + $A subset.eq A union B$
   + $A inter (B union C) = (A inter B) union (A inter C)$
   + $(A union B) \\ C = (A \\ C) ∪ (B \\ C)$
   ]
 
 + *Немного доказательств.* Докажите тождества, используя законы:
-  #tasklist("prob2d", cols: 1, format: "(a)")[
+  #taskList("prob2d", cols: 1, format: "(a)")[
   + $A inter (B union overline(A)) = A inter B$
-  + $A union (B\\C) = (A inter B)\\(A inter C)$
+  + $A inter (B\\C) = (A inter B)\\(A inter C)$
   ]
 ]
 
@@ -132,7 +132,7 @@ $ cal(J) (A, B) = (card(A inter B))/ (card(A union B))  $
 При этом #Jac $(emptyset, emptyset) = 1$. Расстояние Жаккара $d_Jac (A, B)$ между двумя множествами A и B
 определяет степень их различия и задаётся как $d_Jac (A, B) = 1 − Jac (A, B)$.\
 Докажите следующие утверждения для произвольных конечных множеств A и B.
-#tasklist("prob3", cols: 1)[
+#taskList("prob3", cols: 1)[
 + $Jac (A, A) = 1 #text[ и ] d_Jac (A, A) = 0 $
 + $Jac (A, B) = Jac (B, A) #text[ и ] d_Jac (A, B) = d_Jac (B, A).$
 ]
@@ -142,10 +142,10 @@ $ cal(J) (A, B) = (card(A inter B))/ (card(A union B))  $
 Если $A$ и $B$ --- множества в универсуме $U$, то $A$ является подмножеством (нестрогое включение) $B$ тогда и только тогда когда $overline(A) union B = U.$
 #pagebreak()
 == Problem 5. Работа с диаграммами. #h(1fr) #TagCore
-#tasklist("problem5",cols: 1, format: "1.")[
+#taskList("problem5",cols: 1, format: "1.")[
 + Задайте множество аналитически по закрашенной области на диаграмме Венна. Упростите полученные выражения.
 #align(center)[
-  #tasklist("prob5", cols:2)[
+  #taskList("prob5", cols:2)[
     #cetz.canvas({
       import cetz.draw: *
   
@@ -239,7 +239,7 @@ $ cal(J) (A, B) = (card(A inter B))/ (card(A union B))  $
   ]
 ]
 + Изобразите на диаграмме Венна:
-  #tasklist("prob5b", format: "(a)", start: 5)[
+  #taskList("prob5b", format: "(a)", start: 5)[
   + $(A inter B) triangle C inter (A\\B)$
   
   + $(A union B) \\ C triangle (C\\A)$
@@ -247,10 +247,10 @@ $ cal(J) (A, B) = (card(A inter B))/ (card(A union B))  $
   
 + Придумайте как представить 4 множества используя диаграммы Эйлера-Венна. С помощью вашего варианта диаграммы задайте:
 #let nA = $overline(A)$
-#let nB = $overline(D)$
+#let nB = $overline(B)$
 #let nC = $overline(C)$
 #let nD = $overline(D)$
-  #tasklist("prob5b", format: "(a)", start: 7)[
+  #taskList("prob5b", format: "(a)", start: 7)[
     
   + $ (A inter B inter nC inter nD) union (A inter nB inter C inter nD) union (nA inter B inter C inter nD) union (A inter nB inter nC inter D) union \ union (nA inter B inter nC inter D) union (nA inter nB inter C inter D) $
 
@@ -262,7 +262,7 @@ $ cal(J) (A, B) = (card(A inter B))/ (card(A union B))  $
 
 == Problem 6. Само референтные конфигурации   #h(1fr) #TagChallenge
 #v(0.5em)
-#tasklist("prob6")[
+#taskList("prob6")[
 + Объясните, почему не может существовать множества $A$, такого что $A = {2, card(A)}.$
   
 + Найдите все тройки $(A, B, C)$, удовлетворяющие условию: 
@@ -275,7 +275,7 @@ $ cal(J) (A, B) = (card(A inter B))/ (card(A union B))  $
 ]
 == Problem 7. Чуть больше про Булеан и Универсум #h(1fr) #TagChallenge
 Ниже под $A$ и $B$ подразумеваются множества.
-#tasklist("problem7", cols: 1)[
+#taskList("problem7", cols: 1)[
 + Всегда ли выполняется следующее утверждение? Если да --- докажите, если нет --- приведите контрпример.
   $ power(A inter B) =  power(A) inter power(B) $
 + А что насчет этого?
